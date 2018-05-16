@@ -7,3 +7,15 @@
     sudo apt-get update
     sudo apt-get install ethereum
     sudo apt-get install cpp-ethereum
+
+
+### Creating a new account
+$ geth --datadir .valuecard account new
+
+### Initialization of Ethereum new network
+
+$ geth --datadir .valuecard init genesis.json
+
+### Starting the first node
+$ geth --identity chainpi --rpc --rpcport 8080 --rpccorsdomain "*" --datadir .valuecard --port 30303 --nodiscover --rpcapi "db,eth,net,web3" --networkid 555 console
+
