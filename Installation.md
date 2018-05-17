@@ -53,7 +53,7 @@ Enable service.
 
 ### Running first node as systemd daemon
 
-Create a file `/etc/systemd/system/valuecard-miner.service` to run it as systemd service.
+Create a file `/etc/systemd/system/valuecard-node.service` to run it as systemd service.
 
     [Unit]
     Description=Value Card test daemon
@@ -69,8 +69,8 @@ Create a file `/etc/systemd/system/valuecard-miner.service` to run it as systemd
 
 Enable service.
 
-    $ systemctl enable valuecard-miner.service
-    $ systemctl start valuecard-miner.service
+    $ systemctl enable valuecard-node.service
+    $ systemctl start valuecard-node.service
 
 ### Setup miner
 
