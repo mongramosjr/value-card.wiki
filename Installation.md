@@ -10,7 +10,12 @@
 
 
 ### Creating a new account
-$ geth --datadir .valuecard account new
+
+    $ geth --datadir .valuecard account new
+    Your new account is locked with a password. Please give a password. Do not forget this password.
+    Passphrase: *******
+    Repeat passphrase: *******
+    Address: {02e162547dc22378b5c4b73401ccfc4bb9f7d095}
 
 ### Initialization of Ethereum new network
 
@@ -45,3 +50,38 @@ Enable service.
 
     $ systemctl enable valuecard-bootnode.service
     $ systemctl start valuecard-bootnode.service
+
+### Setup miner
+
+Creating a new account
+
+    $ geth --datadir .valuecard_miner account new
+    Your new account is locked with a password. Please give a password. Do not forget this password.
+    Passphrase: *******
+    Repeat passphrase: *******
+    Address: {eb7a18603f67fee28b8df67017d47e3f565a25ec}
+
+Initialize the miner database
+
+    $ geth --datadir .valuecard_miner init genesis.json
+
+
+
+Create a file `/etc/systemd/system/valuecard-miner.service` to run it as systemd service.
+
+    [Unit]
+    Description=Value Card test miner
+    Requires=network.target
+    
+    [Service]
+    Type=simple
+    ExecStart=/bin/sh -c '/usr/bin/geth -mine --minerthreads=1 --identity valuecardminer --networkid 555 --datadir /u01/cryptocoin/.test_cryptocoin_miner --ethash.dagdir /u01/cryptocoin/.test_cryptocoin_miner/ethash --rpc --rpcport 8084 --rpcapi 'db,eth,net,web3,miner'  --port 30304 --etherbase eb7a18603f67fee28b8df67017d47e3f565a25ec 2>> /var/log/cryptocoin-miner.log'
+    Restart=on-failure
+    
+    [Install]
+    WantedBy=multi-user.target
+
+Enable service.
+
+    $ systemctl enable valuecard-miner.service
+    $ systemctl start valuecard-miner.service
