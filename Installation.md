@@ -40,7 +40,7 @@ Create a file `/etc/systemd/system/valuecard-bootnode.service` to run it as syst
 
     [Service]
     Type=simple
-    ExecStart=/bin/sh -c '/usr/bin/bootnode --nodekey=/u01/cryptocoin/boot.key -verbosity 6  2>> /var/log/cryptocoin-bootnode.log'
+    ExecStart=/bin/sh -c '/usr/bin/bootnode --nodekey=/u01/cryptocoin/bootnode.key -verbosity 6  2>> /var/log/cryptocoin-bootnode.log'
     Restart=on-failure
 
     [Install]
