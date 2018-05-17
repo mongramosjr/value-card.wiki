@@ -51,6 +51,27 @@ Enable service.
     $ systemctl enable valuecard-bootnode.service
     $ systemctl start valuecard-bootnode.service
 
+### Running first node as systemd daemon
+
+Create a file `/etc/systemd/system/valuecard-miner.service` to run it as systemd service.
+
+    [Unit]
+    Description=Value Card test daemon
+    Requires=network.target
+    
+    [Service]
+    Type=simple
+    ExecStart=/bin/sh -c '/usr/bin/geth --identity valuecard --rpc --rpcport 8083 --rpccorsdomain "*" --datadir /u01/cryptocoin/.test_cryptocoin --ethash.dagdir /u01/cryptocoin/.test_cryptocoin/ethash --port 30303 --rpcapi "db,eth,net,web3,personal,txpool,admin" --networkid 555 --bootnodes "enode://140c4b3449f71612954b54bcf992e7766cc301c9b7247c8ba69c092edf04ff3dd5b4b69b6f6cc79b0d59472689add80989061f8577fee0d6910ee237eaf28d91@127.0.0.1:30301" 2>> /var/log/cryptocoin-node.log'
+    Restart=on-failure
+
+    [Install]
+    WantedBy=multi-user.target
+
+Enable service.
+
+    $ systemctl enable valuecard-miner.service
+    $ systemctl start valuecard-miner.service
+
 ### Setup miner
 
 Creating a new account
