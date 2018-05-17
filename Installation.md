@@ -19,6 +19,28 @@
 
 ### Initialization of Ethereum new network
 
+Create a genesis block `genesis.json`
+
+    {
+        "config": {
+            "chainId": 555,
+            "homesteadBlock": 0,
+            "eip155Block": 0,
+            "eip158Block": 0
+        },
+        "mixhash": "0x1f1427f99654c6fb02ad644bd640a75bcd9835be369665e73547f7057b624113",
+        "extraData": "0x36eab0b9397eec17bf59c4354bf4a77ebd0e1dede83bb21d983a3356ee060e8af7e3957d7e17a8719901786fdc28b17acea05e70e7921eceeb4b4f80c548d150",
+        "nonce": "23",
+        "difficulty": "0x0400",
+        "gasLimit": "16777216",
+        "alloc": {
+            "02e162547dc22378b5c4b73401ccfc4bb9f7d095":
+            { "balance": "20000000000000000000000" }
+        }
+    }
+
+Initialize the block
+
     $ geth --datadir .valuecard init genesis.json
 
 ### Starting the first node
