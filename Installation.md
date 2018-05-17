@@ -61,7 +61,7 @@ Create a file `/etc/systemd/system/valuecard-node.service` to run it as systemd 
     
     [Service]
     Type=simple
-    ExecStart=/bin/sh -c '/usr/bin/geth --identity valuecard --rpc --rpcport 8083 --rpccorsdomain "*" --datadir /u01/cryptocoin/.test_cryptocoin --ethash.dagdir /u01/cryptocoin/.valuecard/ethash --port 30303 --rpcapi "db,eth,net,web3,personal,txpool,admin" --networkid 555 --bootnodes "enode://140c4b3449f71612954b54bcf992e7766cc301c9b7247c8ba69c092edf04ff3dd5b4b69b6f6cc79b0d59472689add80989061f8577fee0d6910ee237eaf28d91@127.0.0.1:30301" 2>> /var/log/cryptocoin-node.log'
+    ExecStart=/bin/sh -c '/usr/bin/geth --identity valuecard --rpc --rpcport 8083 --rpccorsdomain "*" --datadir /u01/cryptocoin/.valuecard --ethash.dagdir /u01/cryptocoin/.valuecard/ethash --port 30303 --rpcapi "db,eth,net,web3,personal,txpool,admin" --networkid 555 --bootnodes "enode://140c4b3449f71612954b54bcf992e7766cc301c9b7247c8ba69c092edf04ff3dd5b4b69b6f6cc79b0d59472689add80989061f8577fee0d6910ee237eaf28d91@127.0.0.1:30301" 2>> /var/log/cryptocoin-node.log'
     Restart=on-failure
 
     [Install]
@@ -96,7 +96,7 @@ Create a file `/etc/systemd/system/valuecard-miner.service` to run it as systemd
     
     [Service]
     Type=simple
-    ExecStart=/bin/sh -c '/usr/bin/geth -mine --minerthreads=1 --identity valuecardminer --networkid 555 --datadir /u01/cryptocoin/.test_cryptocoin_miner --ethash.dagdir /u01/cryptocoin/.valuecard_miner/ethash --rpc --rpcport 8084 --rpcapi 'db,eth,net,web3,miner'  --port 30304 --etherbase eb7a18603f67fee28b8df67017d47e3f565a25ec 2>> /var/log/cryptocoin-miner.log'
+    ExecStart=/bin/sh -c '/usr/bin/geth -mine --minerthreads=1 --identity valuecardminer --networkid 555 --datadir /u01/cryptocoin/.valuecard_miner --ethash.dagdir /u01/cryptocoin/.valuecard_miner/ethash --rpc --rpcport 8084 --rpcapi 'db,eth,net,web3,miner'  --port 30304 --etherbase eb7a18603f67fee28b8df67017d47e3f565a25ec 2>> /var/log/cryptocoin-miner.log'
     Restart=on-failure
     
     [Install]
