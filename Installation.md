@@ -56,7 +56,7 @@ Enable service.
 Create a file `/etc/systemd/system/valuecard-node.service` to run it as systemd service.
 
     [Unit]
-    Description=Value Card test daemon
+    Description=Value Card - Node daemon
     Requires=network.target
     
     [Service]
@@ -91,7 +91,7 @@ Initialize the miner database
 Create a file `/etc/systemd/system/valuecard-miner.service` to run it as systemd service.
 
     [Unit]
-    Description=Value Card test miner
+    Description=Value Card - Miner
     Requires=network.target
     
     [Service]
