@@ -14,17 +14,18 @@ $ geth --datadir .valuecard account new
 
 ### Initialization of Ethereum new network
 
-$ geth --datadir .valuecard init genesis.json
+    $ geth --datadir .valuecard init genesis.json
 
 ### Starting the first node
-$ geth --identity valuecard --rpc --rpcport 8080 --rpccorsdomain "*" --datadir .valuecard --ethash.dagdir ..valuecard/ethash --port 30303 --nodiscover --rpcapi "db,eth,net,web3" --networkid 555 console
+
+    $ geth --identity valuecard --rpc --rpcport 8080 --rpccorsdomain "*" --datadir .valuecard --ethash.dagdir ..valuecard/ethash --port 30303 --nodiscover --rpcapi "db,eth,net,web3" --networkid 555 console
 
 
 ### Setup bootnode
 
 Generate a key for bootnode
 
-    bootnode -genkey /u01/cryptocoin/bootnode.key
+    $ bootnode -genkey /u01/cryptocoin/bootnode.key
 
 Create a file `/etc/systemd/system/valuecard-bootnode.service` to run it as systemd service.
 
@@ -42,5 +43,5 @@ Create a file `/etc/systemd/system/valuecard-bootnode.service` to run it as syst
 
 Enable service.
 
-    systemctl enable valuecard-bootnode.service
-    systemctl start valuecard-bootnode.service
+    $ systemctl enable valuecard-bootnode.service
+    $ systemctl start valuecard-bootnode.service
