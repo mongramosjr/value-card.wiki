@@ -53,6 +53,11 @@ Initialize the block
 Generate a key for bootnode
 
     $ bootnode -genkey /u01/cryptocoin/bootnode.key
+    $ bootnode -nodekey /u01/cryptocoin/bootnode.key
+
+This will start bootnode and we will have our bootnode address 
+
+`INFO [12-27|15:22:12] UDP listener up self=enode://140c4b3449f71612954b54bcf992e7766cc301c9b7247c8ba69c092edf04ff3dd5b4b69b6f6cc79b0d59472689add80989061f8577fee0d6910ee237eaf28d91@[::]:30301`
 
 Create a file `/etc/systemd/system/valuecard-bootnode.service` to run it as systemd service.
 
